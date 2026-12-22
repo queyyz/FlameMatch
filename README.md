@@ -65,5 +65,8 @@ repo นี้มีแค่โค้ด ถ้าต้องการเล�
 - ตารางถังและน้ำหนักคะแนนยังเป็นฉบับร่าง (`0.1-draft`) รอผู้เชี่ยวชาญด้านอัคคีภัยตรวจ
 - ใช้เพื่อการฝึกเท่านั้น ไม่ใช่คู่มือปฏิบัติในเหตุการณ์จริง
 
-## เครดิต
+## เครดิตและสัญญาอนุญาต
 - ฟอนต์ Sarabun © The Sarabun Project Authors, SIL Open Font License 1.1 ([สัญญาอนุญาต](Assets/Resources/Fonts/Sarabun-OFL.txt))
+- **แพ็กเกจที่ระบุใน [Packages/manifest.json](Packages/manifest.json) ไม่ได้อยู่ใน repo นี้** ได้แก่ Unity XR Interaction Toolkit, OpenXR, URP และ Meta XR SDK Unity Package Manager จะดาวน์โหลดให้ตอนเปิดโปรเจกต์ และแต่ละแพ็กเกจใช้สัญญาอนุญาตของผู้พัฒนาเอง
+- **โมเดล ฉาก และเอฟเฟกต์ที่ใช้ในเกมฉบับเต็ม** มาจาก Unity Asset Store และไม่ได้แจกจ่ายใน repo นี้
+- **โค้ดใน repo นี้:** © ทีมผู้พัฒนา สงวนลิขสิทธิ์ เผยแพร่เพื่อแสดงผลงาน
