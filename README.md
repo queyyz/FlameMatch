@@ -1,4 +1,4 @@
-# FlameMatch
+# FlameMatch!
 
 **Read the fire. Pick the right extinguisher.**
 
