@@ -1,72 +1,59 @@
-# VR Fire Safety Training
+# FlameMatch
 
-ระบบฝึกดับเพลิงเบื้องต้นในความเป็นจริงเสมือน (VR) สำหรับ Meta Quest 2 พัฒนาด้วย Unity 6.3 (URP, XR Interaction Toolkit, OpenXR)
+**ดูไฟให้ออก เลือกถังดับเพลิงให้ตรง** เกมฝึกอิสระสั้น ๆ สร้างด้วย Unity 6.3 เล่นบนคอมพิวเตอร์ได้ทันที และมีโค้ดรองรับแว่น VR ผ่าน OpenXR
 
-*A virtual-reality fire-extinguisher training system for Meta Quest 2, built with Unity 6.3. The training rules, PASS check, evacuation warnings and scoring follow the project proposal and are covered by automated tests.*
+*A small free-practice game about matching the right fire extinguisher to the right fire. Built with Unity 6.3; the whole world is generated from code.*
 
-> repo นี้รวบรวมเฉพาะโค้ดและเอกสารที่ผมเขียนเอง ไม่มีโมเดล ฉาก และเอฟเฟกต์จาก Unity Asset Store เพราะสัญญาอนุญาตของแพ็กเหล่านั้นห้ามแจกต่อ
+![กำลังดับไฟน้ำมันในกระทะด้วยถังสารเคมีเปียก](docs/play.png)
 
-## ผู้ฝึกทำอะไรได้บ้าง
-- ประเมินว่าไฟไหม้อะไร แล้วตัดสินใจว่าจะดับเองหรืออพยพ
-- เลือกถังดับเพลิงจาก 6 ชนิด ถ้าเลือกผิดจะเกิดผลตามจริง:
-  - CO2 กับไฟ A: ไฟกลับมาลุกใหม่
-  - น้ำกับไฟ B: ไฟลาม
-  - น้ำหรือโฟมกับไฟ C หรือ K: นับเป็นข้อผิดพลาดวิกฤต
-- ใช้ถังตามลำดับ **PASS**: ดึงสลัก → เล็งที่ฐานไฟ → บีบคันฉีด → ส่ายซ้าย-ขวา ระบบตรวจทั้งลำดับและท่าทาง
-- ระบบเตือนให้อพยพเมื่อไฟใหญ่เกินไป สารในถังหมด ทำผิดวิกฤต หรือใช้เวลานานเกิน
-- จบด่านได้รับคะแนน คำแนะนำภาษาไทย และผลถูกบันทึกเป็น JSON และ CSV สำหรับผู้ประเมิน
+## เล่นอย่างไร
+1. เลือกไฟประเภท A, B, C หรือ K หรือกดสุ่มแล้วดูเองว่าไฟไหม้อะไร
+2. เลือกถังจาก 6 ชนิด ถังผิดชนิดให้ผลต่างกันไป เช่น ไฟกลับมาลุก ไฟลาม หรือเกิดอันตรายจนรอบนั้นจบทันที
+3. ดึงสลัก เล็งที่ฐานไฟ บีบคัน แล้วส่ายซ้าย-ขวา (PASS)
+4. ไฟใหญ่เกินไปหรือไม่มั่นใจ ถอยออกได้ทุกเมื่อ และไม่ถือว่าผิด
 
-## จุดเด่นทางเทคนิค
-- **แยกกฎออกจาก Unity** ([Assets/FireSafetyTraining/Scripts/Core](Assets/FireSafetyTraining/Scripts/Core))
-  - เขียนเป็น C# ล้วน ใช้ asmdef แบบ `noEngineReferences` จึงทดสอบนอก Unity ได้
-  - ประกอบด้วยตารางถังกับประเภทไฟ, โมเดลไฟ (ระดับ 0–100, โต +1/วินาที, ฉีดถูกที่ฐาน −8/วินาที, สารในถัง 10 วินาที), ลำดับ PASS, การคิดคะแนน และการส่งออก CSV
-- **คิดคะแนนตาม RULE-07**
-  - แต่ละหัวข้อมีน้ำหนัก และหัวข้อที่ไม่เกี่ยวกับเส้นทางที่ผู้ฝึกเลือก (N/A) จะถูกตัดออก
-  - ตัดสินผ่านที่ 80 จากค่าก่อนปัดเศษ
-  - ผลมี 5 แบบ: ผ่าน, ควรฝึกเพิ่ม, ยุติเพื่อความปลอดภัย, หยุดกลางคัน, ข้อมูลไม่ครบ
-- **ชุดทดสอบ 23 กรณี** ([Tools/CoreTestRunner](Tools/CoreTestRunner)) ครอบคลุมตาราง, โมเดลไฟ, คำเตือน, PASS, ขอบเขตคะแนน 0/79/80/100, ตัวอย่างคะแนนในเอกสาร และการเขียนไฟล์แบบ atomic
-- **ระบบฝึกในฉาก** ([ProposalTrainingSession.cs](Assets/FireSafetyTraining/Scripts/Gameplay/ProposalTrainingSession.cs))
-  - เริ่มทำงานเองในฉากที่มีไฟจุดเดียว
-  - ตัดสินแต่ละขั้นครั้งเดียวจากการกระทำครั้งแรก
-  - รองรับทั้งการเลือกถังจากแถบด้านล่างและการหยิบด้วยมือใน VR
-- **หน้าวิธีเล่นแบบเปิด/ปิดได้** ([TrainingInstructionSign.cs](Assets/FireSafetyTraining/Scripts/Gameplay/TrainingInstructionSign.cs))
-  - เปิดด้วย Tab หรือปุ่ม X มือซ้าย และเกมหยุดระหว่างเปิด
-  - ตารางเลือกถังในหน้านี้สร้างจากกฎชุดเดียวกับที่ใช้คิดคะแนน
-- **ภาษาไทยบน Quest** ใช้ฟอนต์ Sarabun (SIL OFL) ที่ใส่มาในโปรเจกต์
+จบรอบแล้วเกมบอกว่าถังไหนใช้ได้ ถังแรกที่ฉีดตรงกับไฟไหม และทำ PASS ครบไหม ไม่มีคะแนน ไม่เก็บข้อมูลผู้เล่น
 
-## ปุ่มควบคุม
+| ถังไหนใช้กับไฟอะไร | สรุปท้ายรอบ |
+|---|---|
+| ![ตารางถังกับประเภทไฟ](docs/guide.png) | ![หน้าสรุปผล](docs/result.png) |
 
-| ทำอะไร | คีย์บอร์ด | Quest |
+## ปุ่ม
+
+| ทำอะไร | คอมพิวเตอร์ | แว่น VR |
 |---|---|---|
-| วิธีเล่น | Tab | X มือซ้าย |
-| เลือกถัง | 1–6 | A ถัดไป, B ก่อนหน้า |
-| ดึงสลัก | R | Grip มือซ้าย |
-| ฉีด | Space (กดค้าง) | Trigger มือขวา |
-| อพยพ | X | ปุ่มเมนูมือซ้าย |
-| ตอบใช่ / ไม่ | Y / N | A / B |
+| เดิน / มอง | W A S D / เมาส์ | จอยซ้าย / หันศีรษะ, จอยขวา |
+| เลือกถัง | 1-6, ล้อเมาส์ หรือมองที่ถังแล้วกด E | A / B หรือชี้แล้วกด Grip ขวา |
+| ดึงสลัก | R | Grip ซ้าย |
+| ฉีด | คลิกซ้ายหรือ Space ค้าง | Trigger ขวาค้าง |
+| ถอยออก | X | Y |
+| คู่มือ / พัก | Tab / Esc | X / Menu |
 
-## รันชุดทดสอบ
-ใช้ Windows PowerShell 5.1 และไม่ต้องติดตั้ง Unity
+## เปิดโปรเจกต์
+1. ติดตั้ง Unity 6000.3 (6.3 LTS)
+2. เปิดโฟลเดอร์นี้ใน Unity Hub แล้วเปิดฉาก `Assets/FlameMatch/FlameMatch.unity`
+3. กด Play
+
+## โครงสร้าง
+
+| ที่อยู่ | หน้าที่ |
+|---|---|
+| [Assets/FlameMatch/Rules](Assets/FlameMatch/Rules) | กฎทั้งหมดเป็น C# ล้วน ไม่อ้างถึง Unity: ตารางถังกับไฟ, การโตของไฟ, ลำดับ PASS และหนึ่งรอบการฝึก |
+| [Assets/FlameMatch/Game](Assets/FlameMatch/Game) | ห้อง ไฟ ถัง ผู้เล่น ปุ่ม และหน้าจอ สร้างจากรูปทรงพื้นฐาน อนุภาค และเสียงที่คำนวณในโค้ด |
+| [Assets/FlameMatch/Editor](Assets/FlameMatch/Editor) | สร้างฉากและการตั้งค่าโปรเจกต์ใหม่จากเมนู `FlameMatch > Rebuild project assets` |
+| [Tools/RulesCheck](Tools/RulesCheck) | ตรวจกฎ 24 ข้อโดยไม่ต้องเปิด Unity |
+
+ตารางในคู่มือ คำอธิบายเมื่อเลือกผิด และผลในเกม มาจาก [ExtinguisherRules.cs](Assets/FlameMatch/Rules/ExtinguisherRules.cs) ที่เดียว
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File Tools\CoreTestRunner\run-tests.ps1
+powershell -ExecutionPolicy Bypass -File Tools\RulesCheck\run-checks.ps1
 ```
 
-## เปิดใน Unity
-repo นี้มีแค่โค้ด ถ้าต้องการเล่นจริงต้องมีฉากและโมเดลประกอบ:
-1. ติดตั้ง Unity 6000.3 (6.3 LTS) พร้อม Android Build Support
-2. เปิดโฟลเดอร์นี้ด้วย Unity Hub แพ็กเกจใน [Packages/manifest.json](Packages/manifest.json) จะโหลดให้เอง
-3. นำเข้าโมเดลห้อง ถังดับเพลิง และเอฟเฟกต์ไฟและควันเอง แล้วสร้างฉากที่มี `FireSimulation` + `FireTypeTag` 1 จุด และถังที่มี `SprayController` + `ExtinguisherTypeTag` ระบบฝึกจะเริ่มทำงานเอง
+## ข้อจำกัด
+- เป็นสื่อเรียนรู้เบื้องต้น **ไม่แทนการอบรมดับเพลิงจริง** ตารางและตัวเลขยังไม่ผ่านการตรวจโดยผู้เชี่ยวชาญ และตัวเลขตั้งไว้เพื่อการเล่น ไม่ใช่ค่าจากการทดลอง
+- ทดสอบบนคอมพิวเตอร์แล้ว **ยังไม่ได้ทดสอบบนแว่น VR จริง**
 
-ดูโครงสร้างเพิ่มเติมได้ที่ [ARCHITECTURE.md](Assets/FireSafetyTraining/ARCHITECTURE.md)
-
-## ข้อจำกัดที่รู้อยู่
-- ยังไม่มีคำถามประเมินประเภทไฟ ปุ่มแจ้งเหตุ และด่านอพยพในฉาก VR หัวข้อเหล่านี้นับเป็น N/A
-- ตารางถังและน้ำหนักคะแนนยังเป็นฉบับร่าง (`0.1-draft`) รอผู้เชี่ยวชาญด้านอัคคีภัยตรวจ
-- ใช้เพื่อการฝึกเท่านั้น ไม่ใช่คู่มือปฏิบัติในเหตุการณ์จริง
-
-## เครดิตและสัญญาอนุญาต
-- ฟอนต์ Sarabun © The Sarabun Project Authors, SIL Open Font License 1.1 ([สัญญาอนุญาต](Assets/Resources/Fonts/Sarabun-OFL.txt))
-- **แพ็กเกจที่ระบุใน [Packages/manifest.json](Packages/manifest.json) ไม่ได้อยู่ใน repo นี้** ได้แก่ Unity XR Interaction Toolkit, OpenXR, URP และ Meta XR SDK Unity Package Manager จะดาวน์โหลดให้ตอนเปิดโปรเจกต์ และแต่ละแพ็กเกจใช้สัญญาอนุญาตของผู้พัฒนาเอง
-- **โมเดล ฉาก และเอฟเฟกต์ที่ใช้ในเกมฉบับเต็ม** มาจาก Unity Asset Store และไม่ได้แจกจ่ายใน repo นี้
-- **โค้ดใน repo นี้:** © Tanapol Treerattananupap (โครงงานเดี่ยว) สงวนลิขสิทธิ์ เผยแพร่เพื่อแสดงผลงาน
+## เครดิต
+- โค้ด: © Tanapol Treerattananupap (โครงงานเดี่ยว) สงวนลิขสิทธิ์ เผยแพร่เพื่อแสดงผลงาน
+- ฟอนต์ [Sarabun](https://fonts.google.com/specimen/Sarabun) ใช้ตาม [SIL Open Font License](Assets/Resources/Fonts/Sarabun-OFL.txt)
+- ไม่มีโมเดล ภาพ หรือเสียงจาก Asset Store

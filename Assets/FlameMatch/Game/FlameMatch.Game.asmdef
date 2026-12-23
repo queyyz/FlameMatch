@@ -1,0 +1,6 @@
+{
+    "name": "FlameMatch.Game",
+    "rootNamespace": "FlameMatch",
+    "references": ["FlameMatch.Rules", "Unity.InputSystem", "UnityEngine.UI"],
+    "autoReferenced": true
+}

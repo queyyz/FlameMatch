@@ -17,3 +17,5 @@
 *.unitypackage
 Thumbs.db
 .DS_Store
+*.slnx
+.vsconfig

@@ -1,0 +1,7 @@
+{
+    "name": "FlameMatch.Rules",
+    "rootNamespace": "FlameMatch.Rules",
+    "references": [],
+    "autoReferenced": true,
+    "noEngineReferences": true
+}
