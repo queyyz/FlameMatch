@@ -1,107 +1,105 @@
 # FlameMatch
 
-**ดูไฟให้ออก เลือกถังดับเพลิงให้ตรง**
+**Read the fire. Pick the right extinguisher.**
 
-เกมฝึกอิสระสั้น ๆ ที่ให้ผู้เล่นดูว่าไฟไหม้อะไร เลือกถังให้ถูกชนิด แล้วใช้ถังตามขั้นตอน PASS สร้างด้วย Unity 6.3 และ C#
+A short, free-form practice game: work out what is burning, choose the right type of extinguisher, then use it by following the PASS steps. Built with Unity 6.3 and C#. The game in this repository is generated entirely from code, and it can also run in a scene with real places.
 
-*A complete, self-contained practice game about matching the right fire extinguisher to the right fire. Built with Unity 6.3 and C#; the game in this repository is generated entirely from code and can also run in a scene with real places.*
+**Status:** complete, version 1.1.0. This is a self-contained project that needs no other files or projects.
 
-**สถานะ:** เสร็จสมบูรณ์ เวอร์ชัน 1.1.0 เป็นโปรเจกต์ที่จบในตัวเอง ไม่ต้องใช้ไฟล์หรือโปรเจกต์อื่นประกอบ
+![Putting out a cooking oil fire in a pan with a wet chemical extinguisher](docs/play.png)
 
-![กำลังดับไฟน้ำมันในกระทะด้วยถังสารเคมีเปียก](docs/play.png)
+**[Download the game for Windows (481 MB)](https://github.com/queyyz/FlameMatch/releases/latest)**, extract all the files, then open `FlameMatch.exe`.
 
-**[ดาวน์โหลดเกมสำหรับ Windows (481 MB)](https://github.com/queyyz/FlameMatch/releases/latest)** แตกไฟล์ทั้งหมดแล้วเปิด `FlameMatch.exe`
+## Highlights
+- 4 fire classes and 6 extinguisher types, covering all 24 combinations. Wrong choices have different consequences.
+- Random fire mode: the game does not name the class, so you have to work it out from what is burning.
+- The game checks each PASS step against what you actually do: pull the pin, aim at the base of the fire, squeeze the lever, sweep side to side.
+- After each round, the game explains which extinguishers would have worked and where you went wrong. There is no score, and no player data is stored.
+- A Thai-language guide can be opened at any time, and the game pauses while you read.
+- Two ways to practise: a training room generated entirely from code, or 4 real places where you walk to the fire and put it out.
 
-## จุดเด่น
-- ไฟ 4 ประเภท ถัง 6 ชนิด ครบทั้ง 24 คู่ เลือกผิดแล้วเห็นผลที่ต่างกัน
-- โหมดสุ่มไฟ เกมไม่บอกประเภท ต้องสังเกตเองจากสิ่งที่ไหม้
-- ตรวจ PASS จากการกระทำจริง: ดึงสลัก เล็งที่ฐานไฟ บีบคัน ส่ายซ้าย-ขวา
-- จบรอบแล้วอธิบายว่าถังไหนใช้ได้และพลาดตรงไหน ไม่มีคะแนน ไม่เก็บข้อมูลผู้เล่น
-- คู่มือภาษาไทยเปิดได้ตลอด เกมหยุดรอระหว่างอ่าน
-- ฝึกได้สองแบบ: ห้องฝึกที่สร้างจากโค้ดทั้งหมด หรือสถานที่จริง 4 แห่งที่เดินไปดับไฟได้
+## How to play
+1. Choose a Class A, B, C or K fire, or pick a random one.
+2. Take an extinguisher that suits the fire, then pull the pin.
+3. Aim at the base of the fire, hold the lever down, and sweep side to side until the fire is out.
+4. If the fire gets too big or you are not sure, you can retreat at any time. That is never counted as a mistake.
 
-## วิธีเล่น
-1. เลือกไฟ A, B, C หรือ K หรือกดสุ่มไฟ
-2. หยิบถังที่ตรงกับไฟ แล้วดึงสลัก
-3. เล็งที่ฐานไฟ บีบคันค้าง แล้วส่ายซ้าย-ขวาจนไฟดับ
-4. ถ้าไฟใหญ่เกินไปหรือไม่มั่นใจ ถอยออกได้ทุกเมื่อ และไม่ถือว่าผิด
-
-| คู่มือในเกม | สรุปท้ายรอบ |
+| In-game guide | End-of-round summary |
 |---|---|
-| ![ตารางถังกับประเภทไฟในเกม](docs/guide.png) | ![หน้าสรุปผลท้ายรอบ](docs/result.png) |
+| ![In-game table of extinguishers and fire classes](docs/guide.png) | ![End-of-round summary screen](docs/result.png) |
 
-## ฉากสถานที่จริง
+## Real places
 
-![กองฟางในโรงนา น้ำมันรั่วในโรงรถ ตู้เซิร์ฟเวอร์ในแล็บ และกระทะบนเตาในครัว](docs/places.png)
+![Hay in a barn, an oil leak in a garage, a server rack in a lab and a pan on a kitchen stove](docs/places.png)
 
-| ไฟ | ที่ไหน |
+| Fire | Where |
 |---|---|
-| **A** | กองฟางในโรงนา |
-| **B** | น้ำมันรั่วใต้รถในโรงรถ |
-| **C** | ตู้เซิร์ฟเวอร์ในแล็บ |
-| **K** | น้ำมันทอดบนเตาในครัว |
+| **A** | A pile of hay in the barn |
+| **B** | An oil leak under a car in the garage |
+| **C** | A server rack in the lab |
+| **K** | Frying oil on the kitchen stove |
 
-ฉากนี้ใช้โมเดลจาก Unity Asset Store ซึ่งอนุญาตให้อยู่ในเกมที่ build แล้ว แต่ไม่อนุญาตให้แจกเป็นไฟล์ **repo นี้จึงไม่มีไฟล์โมเดล** ถ้าต้องการเล่นฉากนี้ให้ใช้เกมจากหน้า Releases เมื่อเปิดจาก repo เกมจะใช้ห้องฝึกที่สร้างจากโค้ด กฎและวิธีเล่นเหมือนกันทุกอย่าง
+This scene uses models from the Unity Asset Store. Their licence allows them inside a built game but not to be shared as files, so **this repo does not include the models**. To play this scene, use the game from the Releases page. When opened from the repo, the game uses the training room generated from code. The rules and the way you play are exactly the same.
 
-ถ้ามีฉากของตัวเอง ใส่ `FlameMatchGame` กับ [`Town`](Assets/FlameMatch/Game/Town.cs) ไว้ในฉาก แล้วกำหนดจุดไฟ จุดเริ่ม และที่วางถังของไฟทั้ง 4 ประเภท
+If you have a scene of your own, add `FlameMatchGame` and [`Town`](Assets/FlameMatch/Game/Town.cs) to it, then set the fire position, the starting point and the extinguisher rack position for each of the 4 fire classes.
 
-### ปุ่มควบคุม
+### Controls
 
-| ทำอะไร | คอมพิวเตอร์ | แว่น VR |
+| Action | Computer | VR headset |
 |---|---|---|
-| เดิน | W A S D | จอยซ้าย |
-| มอง / หัน | เมาส์ | หันศีรษะ / จอยขวา |
-| เลือกถัง | 1-6, ล้อเมาส์ หรือมองที่ถังแล้วกด E | A / B หรือชี้ที่ถังแล้วกด Grip ขวา |
-| ดึงสลัก | R | Grip ซ้าย |
-| ฉีด | คลิกซ้ายหรือ Space ค้าง | Trigger ขวาค้าง |
-| ถอยออก | X | Y |
-| คู่มือ | Tab | X |
-| พัก | Esc หรือ P | Menu |
+| Move | W A S D | Left stick |
+| Look / turn | Mouse | Turn your head / right stick |
+| Choose an extinguisher | 1-6, mouse wheel, or look at one and press E | A / B, or point at one and press the right grip |
+| Pull the pin | R | Left grip |
+| Spray | Hold the left mouse button or Space | Hold the right trigger |
+| Retreat | X | Y |
+| Guide | Tab | X |
+| Pause | Esc or P | Menu |
 
-## กฎของเกม
+## Game rules
 
-| ไฟ | น้ำ | โฟม | ผงเคมีแห้ง ABC | CO2 | สารสะอาด | เคมีเปียก |
+| Fire | Water | Foam | ABC dry chemical | CO2 | Clean agent | Wet chemical |
 |---|---|---|---|---|---|---|
-| **A** ไม้ กระดาษ ผ้า | ใช้ได้ | ใช้ได้ | ใช้ได้ | ไฟกลับมา | ไฟกลับมา | ไม่ได้ผล |
-| **B** เบนซิน ทินเนอร์ | ไฟลาม | ใช้ได้ | ใช้ได้ | ใช้ได้ | ไม่ได้ผล | ไม่ได้ผล |
-| **C** อุปกรณ์ไฟฟ้า | อันตราย | อันตราย | ใช้ได้ | ใช้ได้ | ใช้ได้ | ไม่ได้ผล |
-| **K** น้ำมันทอด | อันตราย | ไฟกลับมา | ไฟกลับมา | ไฟกลับมา | ไฟกลับมา | ใช้ได้ |
+| **A** Wood, paper, cloth | Works | Works | Works | Reignites | Reignites | No effect |
+| **B** Petrol, thinner | Spreads | Works | Works | Works | No effect | No effect |
+| **C** Electrical equipment | Dangerous | Dangerous | Works | Works | Works | No effect |
+| **K** Frying oil | Dangerous | Reignites | Reignites | Reignites | Reignites | Works |
 
-- ไฟเริ่มที่ระดับ 20 จาก 100 และโตขึ้น 1 ทุกวินาที
-- ถังที่ใช้ได้ลดไฟ 8 ต่อวินาทีเมื่อฉีดโดนฐานไฟ และเหลือครึ่งเดียวเมื่อโดนแค่เปลวไฟ
-- ถังหนึ่งใบฉีดได้ 10 วินาที เปลี่ยนใบได้ระหว่างรอบ
-- **ไฟกลับมา** คือไฟยุบแค่ตอนฉีด แล้วกลับมาลุกใน 5 วินาที **ไฟลาม** คือไฟโตขึ้นทันที 15 **อันตราย** คือจบรอบทันที
-- เกมสั่งให้ถอยเมื่อไฟถึงระดับ 60 ถังที่ใช้ได้หมดทุกใบ หรือเวลาเกิน 60 วินาที
+- A fire starts at level 20 out of 100 and grows by 1 every second.
+- A suitable extinguisher lowers the fire level by 8 per second when the spray hits the base, and by half that when it only hits the flames.
+- Each extinguisher sprays for 10 seconds. You can switch to another one during a round.
+- **Reignites** means the fire only dies down while you spray, then flares back up within 5 seconds. **Spreads** means the fire immediately grows by 15. **Dangerous** means the round ends at once.
+- The game tells you to retreat when the fire reaches level 60, when every suitable extinguisher is empty, or when more than 60 seconds have passed.
 
-## เปิดใน Unity
-1. ติดตั้ง Unity 6000.3 (6.3 LTS) ผ่าน Unity Hub
-2. ดาวน์โหลดหรือ clone repo นี้ แล้วเพิ่มโฟลเดอร์ใน Unity Hub
-3. เปิดฉาก `Assets/FlameMatch/FlameMatch.unity` แล้วกด Play
+## Open in Unity
+1. Install Unity 6000.3 (6.3 LTS) through Unity Hub.
+2. Download or clone this repo, then add the folder in Unity Hub.
+3. Open the scene `Assets/FlameMatch/FlameMatch.unity` and press Play.
 
-ถ้าต้องการไฟล์ `.exe` ให้เลือกแพลตฟอร์ม Windows ใน `File > Build Profiles` แล้วกด Build ฉากและการตั้งค่าเตรียมไว้แล้ว
+To make an `.exe`, select the Windows platform in `File > Build Profiles` and press Build. The scene and settings are already prepared.
 
-## โครงสร้างโค้ด
+## Code structure
 
-| ที่อยู่ | หน้าที่ |
+| Location | Purpose |
 |---|---|
-| [Rules](Assets/FlameMatch/Rules) | กฎทั้งหมดเป็น C# ล้วน ไม่อ้างถึง Unity: ตารางถังกับไฟ การโตของไฟ ลำดับ PASS และหนึ่งรอบการฝึก |
-| [Game](Assets/FlameMatch/Game) | ห้อง ไฟ ถัง ผู้เล่น ปุ่ม และหน้าจอ |
-| [Editor](Assets/FlameMatch/Editor) | สร้างฉากและการตั้งค่าใหม่จากเมนู `FlameMatch > Rebuild project assets` |
-| [RulesCheck](Tools/RulesCheck) | ชุดตรวจกฎ 24 ข้อ รันได้โดยไม่ต้องเปิด Unity |
+| [Rules](Assets/FlameMatch/Rules) | All the rules, in plain C# with no reference to Unity: the extinguisher and fire table, fire growth, the PASS sequence and a single practice round |
+| [Game](Assets/FlameMatch/Game) | The room, fires, extinguishers, player, controls and screens |
+| [Editor](Assets/FlameMatch/Editor) | Rebuilds the scene and settings from the menu `FlameMatch > Rebuild project assets` |
+| [RulesCheck](Tools/RulesCheck) | A set of 24 rule checks that runs without opening Unity |
 
-การแยกกฎออกจาก Unity ทำให้ตรวจกฎได้ในไม่กี่วินาทีด้วย Windows PowerShell 5.1:
+Keeping the rules separate from Unity means they can be checked in a few seconds with Windows PowerShell 5.1:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File Tools\RulesCheck\run-checks.ps1
 ```
 
-**เทคโนโลยี:** Unity 6.3, C#, Universal Render Pipeline, Input System, uGUI, OpenXR
+**Technology:** Unity 6.3, C#, Universal Render Pipeline, Input System, uGUI, OpenXR
 
-## ขอบเขต
-- เป็นสื่อเรียนรู้เบื้องต้น **ไม่แทนการอบรมดับเพลิงจริง** ตารางเป็นแบบย่อที่ยังไม่ผ่านผู้เชี่ยวชาญ และตัวเลขตั้งไว้เพื่อการเล่น เหตุจริงให้อพยพและโทร 199
-- เวอร์ชันนี้ทดสอบบน Windows ส่วนโหมด VR มีโค้ดรองรับผ่าน OpenXR แต่ยังไม่ได้ทดสอบกับแว่นจริง
+## Scope
+- This is an introductory learning aid and **does not replace real firefighting training**. The table is a simplified version that has not been reviewed by an expert, and the numbers are tuned for play. In a real fire, evacuate and call 199 (Thailand's fire emergency number).
+- This version was tested on Windows. The code supports VR through OpenXR, but it has not been tested on a real headset.
 
-## เครดิต
-- โมเดลในฉากสถานที่จริง (Unity Asset Store ไม่รวมอยู่ใน repo): SimplePoly City, Farm Level, Simple Garage, Free Sci-Fi Office Pack, Clean & Cozy Modular Home Pack, Free Laboratory Pack และ Low Poly Office Pack
-- โค้ด: © Tanapol Treerattananupap (โครงงานเดี่ยว) สงวนลิขสิทธิ์ เผยแพร่เพื่อแสดงผลงาน
-- ฟอนต์ [Sarabun](https://fonts.google.com/specimen/Sarabun) ใช้ตาม [SIL Open Font License](Assets/Resources/Fonts/Sarabun-OFL.txt)
+## Credits
+- Models in the real places scene (Unity Asset Store, not included in this repo): SimplePoly City, Farm Level, Simple Garage, Free Sci-Fi Office Pack, Clean & Cozy Modular Home Pack, Free Laboratory Pack and Low Poly Office Pack
+- Code: © Tanapol Treerattananupap (solo project). All rights reserved. Published as a portfolio piece.
+- Font: [Sarabun](https://fonts.google.com/specimen/Sarabun), used under the [SIL Open Font License](Assets/Resources/Fonts/Sarabun-OFL.txt)
