@@ -19,3 +19,7 @@ Thumbs.db
 .DS_Store
 *.slnx
 .vsconfig
+
+# Real places made with Asset Store packs: they may be in a built game but not here as files
+/[Aa]ssets/Town/
+/[Aa]ssets/Town.meta

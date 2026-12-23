@@ -31,7 +31,7 @@ namespace FlameMatch
         private void Awake()
         {
             controls = new Controls();
-            hall = new Hall(transform);
+            hall = new Hall(transform, FindFirstObjectByType<Town>());
             Player = Player.Create(transform, controls);
             Screens = new Screens(transform, this);
             GoToStart();
@@ -58,8 +58,9 @@ namespace FlameMatch
             mystery = hidden;
             Round = new PracticeRound(fire);
             messageSeen = 0;
+            hall.Prepare(fire);
             hall.Fire.Show(fire);
-            Player.PlaceAt(Hall.Start);
+            Player.PlaceAt(hall.Start, hall.Fire.Base);
             mode = Mode.Play;
             guideOpen = false;
             Screens.ShowPlay();
@@ -81,7 +82,7 @@ namespace FlameMatch
             Clear();
             mode = Mode.Start;
             guideOpen = false;
-            Player.PlaceAt(Hall.Start);
+            Player.PlaceAt(hall.Start, hall.Fire.Base);
             Screens.ShowStart();
         }
 
@@ -168,7 +169,7 @@ namespace FlameMatch
 
         private void Play(float dt)
         {
-            Player.Walk(dt, hall.Walkable, hall.RackFront, hall.Fire.Base);
+            Player.Walk(dt, hall);
             Ray aim = Player.Aim;
             Extinguisher seen = hall.Find(aim, 2.6f, held);
 
@@ -184,6 +185,7 @@ namespace FlameMatch
             Vector3 from = held != null ? held.transform.position : aim.origin;
             var input = new NozzleInput { Squeezing = controls.Spray.IsPressed() };
             Vector3 target = hall.Fire.Read(from, aim, ref input, out bool tooFar);
+            if (input.AtFire && !hall.ReachesFire(Controls.Headset ? from : Player.Head.transform.position)) input.AtFire = input.AtBase = false;
             Round.Tick(dt, input);
 
             hall.Fire.SetLevel((float)Round.Fire.Level);

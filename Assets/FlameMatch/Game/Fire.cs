@@ -15,14 +15,19 @@ namespace FlameMatch
         private Light glow;
         private AudioSource sound;
         private Vector2 footprint;
+        private Vector2 surface;
+        private bool real;
+        private float floor;
         private float level;
 
-        public static Fire Create(Transform parent, Vector3 position)
+        /// <param name="inTown">True when real things burn, so nothing has to be built to burn.</param>
+        public static Fire Create(Transform parent, Vector3 position, bool inTown)
         {
             var go = new GameObject("Fire");
             go.transform.SetParent(parent, false);
             go.transform.localPosition = position;
             var f = go.AddComponent<Fire>();
+            f.real = inTown;
             f.flameRoot = new GameObject("Flames").transform;
             f.flameRoot.SetParent(go.transform, false);
             f.flames = Shapes.Particles(f.flameRoot, "Flame", Ui.Hex("#FFC23D"), Ui.Hex("#FF4B12"), 0.9f, 1.4f, 0.5f, Vector3.one);
@@ -46,9 +51,24 @@ namespace FlameMatch
         private float Height => Mathf.Lerp(0.5f, 2.2f, level / 100f);
         private float HalfWidth => footprint.x * 0.5f * Mathf.Lerp(0.8f, 1.6f, level / 100f) + 0.12f;
 
+        /// <summary>Puts the fire on a real thing: where it burns, the floor below it and the size of what burns.</summary>
+        public void MoveTo(Vector3 position, float floorHeight, Vector2 size)
+        {
+            transform.position = position;
+            floor = floorHeight;
+            surface = size;
+        }
+
         public void Show(FireClass kind)
         {
             Clear();
+            if (real)
+            {
+                footprint = surface;
+                flameRoot.localPosition = Vector3.zero;
+                ShowSource(kind);
+                return;
+            }
             prop = new GameObject("Burning " + kind).transform;
             prop.SetParent(transform, false);
             Color wood = Ui.Hex("#9A6A3C"), steel = Ui.Hex("#8E979E"), dark = Ui.Hex("#2E3236"), white = Ui.Hex("#E9ECEE");
@@ -95,6 +115,25 @@ namespace FlameMatch
                     break;
             }
             flameRoot.localPosition = new Vector3(0f, top, kind == FireClass.K ? 0.05f : 0f);
+        }
+
+        /// <summary>The little that the town does not have: spilled fuel, a broken cable and a pan of oil.</summary>
+        private void ShowSource(FireClass kind)
+        {
+            prop = new GameObject("Source " + kind).transform;
+            prop.SetParent(transform, false);
+            Color dark = Ui.Hex("#2E3236");
+            if (kind == FireClass.B)
+            {
+                Shapes.Cylinder(prop, Vector3.up * 0.005f, 1.5f, 0.01f, Ui.Hex("#3A2A12"));
+                Shapes.Cylinder(prop, new Vector3(0.35f, 0.004f, 0.4f), 0.8f, 0.01f, Ui.Hex("#3A2A12"));
+            }
+            else if (kind == FireClass.K)
+            {
+                Shapes.Cylinder(prop, Vector3.up * -0.03f, 0.42f, 0.08f, dark);
+                Shapes.Cylinder(prop, Vector3.up * 0.012f, 0.37f, 0.01f, Ui.Hex("#D9A126"));
+                Shapes.Box(prop, new Vector3(-0.1f, 0f, -0.34f), new Vector3(0.05f, 0.025f, 0.34f), dark);
+            }
         }
 
         public void Clear()
@@ -156,7 +195,7 @@ namespace FlameMatch
             input.Lateral = lateral;
             input.AtFire = level > 0f && !tooFar && Mathf.Abs(lateral) <= HalfWidth && height > -0.12f && height < Height;
             input.AtBase = input.AtFire && height < Mathf.Max(0.3f, Height * 0.3f);
-            if (point.y < 0f && aim.origin.y > 0f) return aim.GetPoint(aim.origin.y / -aim.direction.y); // it hits the floor first
+            if (point.y < floor && aim.origin.y > floor) return aim.GetPoint((aim.origin.y - floor) / -aim.direction.y); // it hits the floor first
             return distance < 12f ? point : far;
         }
     }

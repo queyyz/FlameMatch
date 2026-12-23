@@ -71,7 +71,7 @@ namespace FlameMatch
                 ExtinguisherType type = ExtinguisherRules.AllTypes[i];
                 RectTransform slot = Ui.Box(root, 40 + i * 212, 930, 200, 112, Ui.Paper);
                 slots[i] = slot.GetComponent<Image>();
-                Ui.Box(slot, 12, 12, 176, 34, Extinguisher.ColorOf(type));
+                Ui.Box(slot, 12, 12, 176, 34, game.Hall.ColorOf(type));
                 Ui.Label(slot, ExtinguisherRules.ShortLabel(type), 12, 11, 176, 34, 24, Color.white, TextAnchor.MiddleCenter);
                 Ui.Label(slot, (i + 1) + "  " + ShortThai(type), 6, 52, 188, 50, 26, Ui.Ink, TextAnchor.MiddleCenter);
             }
@@ -121,7 +121,7 @@ namespace FlameMatch
                 Ui.Box(b, 107, 26, 110, 110, Ui.Ember);
                 Ui.Label(b, kind.ToString(), 107, 22, 110, 110, 70, Color.white, TextAnchor.MiddleCenter);
                 Ui.Label(b, Material(kind), 10, 150, 305, 60, 32, Ui.Ink, TextAnchor.MiddleCenter);
-                Ui.Label(b, ExtinguisherRules.Examples(kind), 14, 205, 297, 80, 25, Ui.Soft, TextAnchor.UpperCenter);
+                Ui.Label(b, game.Hall.PlaceName(kind) ?? ExtinguisherRules.Examples(kind), 14, 205, 297, 80, 25, Ui.Soft, TextAnchor.UpperCenter);
             }
             page.AddButton(card, "Mystery", "สุ่มไฟ ให้ดูเองว่าเป็นประเภทไหน", 70, 590, 1360, 100, Ui.Ember, game.BeginMystery, 36);
             page.AddButton(card, "Guide", "คู่มือ: ถังไหนใช้กับไฟอะไร", 70, 715, 670, 86, Ui.Ink, game.OpenGuide);
@@ -274,8 +274,9 @@ namespace FlameMatch
             Vector3 side = Vector3.Cross(Vector3.up, forward);
             // Closer and smaller near a wall, so that the page never disappears into it.
             float distance = 2f;
-            while (distance > 0.5f && !(Hall.Inside(head.position + forward * distance + side * (distance * 0.6f)) &&
-                                        Hall.Inside(head.position + forward * distance - side * (distance * 0.6f)))) distance -= 0.1f;
+            while (distance > 0.5f && !(game.Hall.Sees(head.position, head.position + forward * distance) &&
+                                        game.Hall.Sees(head.position, head.position + forward * distance + side * (distance * 0.6f)) &&
+                                        game.Hall.Sees(head.position, head.position + forward * distance - side * (distance * 0.6f)))) distance -= 0.1f;
             Vector3 target = head.position + forward * distance;
             Transform t = canvas.transform;
             if (!now && Vector3.Distance(t.position, target) < 0.3f * distance) return;

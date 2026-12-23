@@ -12,8 +12,6 @@ namespace FlameMatch
         private const float EyeHeight = 1.65f;
         private const float WalkSpeed = 2.4f;
         private const float MouseDegrees = 0.09f;
-        private const float SafeDistance = 1.5f;
-        private const float RackDistance = 0.7f;
 
         private Controls controls;
         private Transform rightHand;
@@ -71,9 +69,10 @@ namespace FlameMatch
             ? new Ray(rightHand.position, rightHand.forward)
             : new Ray(Head.transform.position, Head.transform.forward);
 
-        public void PlaceAt(Vector3 position)
+        public void PlaceAt(Vector3 position, Vector3 lookAt)
         {
-            transform.SetPositionAndRotation(position, Quaternion.identity);
+            transform.SetPositionAndRotation(position, Quaternion.LookRotation(Flat(lookAt - position)));
+            transform.position += Flat(position - Head.transform.position); // someone with a headset may not stand in the middle
             pitch = 8f;
             if (!Controls.Headset) Head.transform.localRotation = Quaternion.Euler(pitch, 0f, 0f);
         }
@@ -98,8 +97,8 @@ namespace FlameMatch
             foreach (XRInputSubsystem s in systems) floorSet |= s.TrySetTrackingOriginMode(TrackingOriginModeFlags.Floor);
         }
 
-        /// <summary>Walks and looks around. The room is a box with a rack in it, and nobody gets closer to the fire than is safe.</summary>
-        public void Walk(float dt, Bounds room, Plane rackFront, Vector3 fire)
+        /// <summary>Walks and looks around. Nobody walks through walls or gets closer to the fire than is safe.</summary>
+        public void Walk(float dt, Hall hall)
         {
             if (Controls.Headset)
             {
@@ -126,12 +125,8 @@ namespace FlameMatch
 
             Vector3 from = Flat(Head.transform.position);
             Vector3 to = from + step;
-            to = new Vector3(Mathf.Clamp(to.x, room.min.x, room.max.x), 0f, Mathf.Clamp(to.z, room.min.z, room.max.z));
-            float behind = RackDistance - rackFront.GetDistanceToPoint(to);
-            if (behind > 0f) to += rackFront.normal * behind;
-            Vector3 away = to - Flat(fire);
-            if (away.magnitude < SafeDistance) to = Flat(fire) + away.normalized * SafeDistance;
-            transform.position += to - from;
+            Vector3 floor = Vector3.up * transform.position.y;
+            transform.position += Flat(hall.Limit(from + floor, to + floor)) - from;
         }
 
         private static Vector3 Flat(Vector3 v) => new Vector3(v.x, 0f, v.z);

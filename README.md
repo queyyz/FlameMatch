@@ -4,9 +4,9 @@
 
 เกมฝึกอิสระสั้น ๆ ที่ให้ผู้เล่นดูว่าไฟไหม้อะไร เลือกถังให้ถูกชนิด แล้วใช้ถังตามขั้นตอน PASS สร้างด้วย Unity 6.3 และ C#
 
-*A complete, self-contained practice game about matching the right fire extinguisher to the right fire. Built with Unity 6.3 and C#; the room, models, effects and sounds are all generated from code.*
+*A complete, self-contained practice game about matching the right fire extinguisher to the right fire. Built with Unity 6.3 and C#; the game in this repository is generated entirely from code and can also run in a scene with real places.*
 
-**สถานะ:** เสร็จสมบูรณ์ เวอร์ชัน 1.0.0 เป็นโปรเจกต์ที่จบในตัวเอง ไม่ต้องใช้ไฟล์หรือโปรเจกต์อื่นประกอบ
+**สถานะ:** เสร็จสมบูรณ์ เวอร์ชัน 1.1.0 เป็นโปรเจกต์ที่จบในตัวเอง ไม่ต้องใช้ไฟล์หรือโปรเจกต์อื่นประกอบ
 
 ![กำลังดับไฟน้ำมันในกระทะด้วยถังสารเคมีเปียก](docs/play.png)
 
@@ -16,7 +16,7 @@
 - ตรวจ PASS จากการกระทำจริง: ดึงสลัก เล็งที่ฐานไฟ บีบคัน ส่ายซ้าย-ขวา
 - จบรอบแล้วอธิบายว่าถังไหนใช้ได้และพลาดตรงไหน ไม่มีคะแนน ไม่เก็บข้อมูลผู้เล่น
 - คู่มือภาษาไทยเปิดได้ตลอด เกมหยุดรอระหว่างอ่าน
-- ไม่ใช้โมเดล ภาพ หรือเสียงสำเร็จรูป ทุกอย่างสร้างจากโค้ด
+- ฝึกได้สองแบบ: ห้องฝึกที่สร้างจากโค้ดทั้งหมด หรือสถานที่จริง 4 แห่งที่เดินไปดับไฟได้
 
 ## วิธีเล่น
 1. เลือกไฟ A, B, C หรือ K หรือกดสุ่มไฟ
@@ -27,6 +27,21 @@
 | คู่มือในเกม | สรุปท้ายรอบ |
 |---|---|
 | ![ตารางถังกับประเภทไฟในเกม](docs/guide.png) | ![หน้าสรุปผลท้ายรอบ](docs/result.png) |
+
+## ฉากสถานที่จริง
+
+![กองฟางในโรงนา น้ำมันรั่วในโรงรถ ตู้เซิร์ฟเวอร์ในแล็บ และกระทะบนเตาในครัว](docs/places.png)
+
+| ไฟ | ที่ไหน |
+|---|---|
+| **A** | กองฟางในโรงนา |
+| **B** | น้ำมันรั่วใต้รถในโรงรถ |
+| **C** | ตู้เซิร์ฟเวอร์ในแล็บ |
+| **K** | น้ำมันทอดบนเตาในครัว |
+
+ฉากนี้ใช้โมเดลจาก Unity Asset Store ซึ่งอนุญาตให้อยู่ในเกมที่ build แล้ว แต่ไม่อนุญาตให้แจกเป็นไฟล์ **repo นี้จึงไม่มีไฟล์โมเดล** เมื่อเปิดจาก repo เกมจะใช้ห้องฝึกที่สร้างจากโค้ด กฎและวิธีเล่นเหมือนกันทุกอย่าง
+
+ถ้ามีฉากของตัวเอง ใส่ `FlameMatchGame` กับ [`Town`](Assets/FlameMatch/Game/Town.cs) ไว้ในฉาก แล้วกำหนดจุดไฟ จุดเริ่ม และที่วางถังของไฟทั้ง 4 ประเภท
 
 ### ปุ่มควบคุม
 
@@ -85,5 +100,6 @@ powershell -ExecutionPolicy Bypass -File Tools\RulesCheck\run-checks.ps1
 - เวอร์ชันนี้ทดสอบบน Windows ส่วนโหมด VR มีโค้ดรองรับผ่าน OpenXR แต่ยังไม่ได้ทดสอบกับแว่นจริง
 
 ## เครดิต
+- โมเดลในฉากสถานที่จริง (Unity Asset Store ไม่รวมอยู่ใน repo): SimplePoly City, Farm Level, Simple Garage, Free Sci-Fi Office Pack, Clean & Cozy Modular Home Pack, Free Laboratory Pack และ Low Poly Office Pack
 - โค้ด: © Tanapol Treerattananupap (โครงงานเดี่ยว) สงวนลิขสิทธิ์ เผยแพร่เพื่อแสดงผลงาน
 - ฟอนต์ [Sarabun](https://fonts.google.com/specimen/Sarabun) ใช้ตาม [SIL Open Font License](Assets/Resources/Fonts/Sarabun-OFL.txt)
